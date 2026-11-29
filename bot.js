@@ -23,7 +23,7 @@ if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE") {
   process.exit(1);
 }
 
-const bot = new Bot(TELEGRAM_BOT_TOKEN);
+export const bot = new Bot(TELEGRAM_BOT_TOKEN);
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 /** Read all saved subject links from links.json. */
@@ -336,5 +336,7 @@ if (process.env.PORT) {
     });
 }
 
-console.log("🤖 البوت شغال دلوقتي على تليجرام...");
-bot.start();
+if (!process.env.VERCEL) {
+  console.log("🤖 البوت شغال دلوقتي على تليجرام...");
+  bot.start();
+}
