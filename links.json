@@ -1,0 +1,330 @@
+[
+  {
+    "subject": "Calculus",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["calculus", "تفاضل", "تكامل", "تفاضل وتكامل", "ماث", "سنة أولى", "اولى"],
+    "link": "https://drive.google.com/drive/folders/16OtiNtIG1FjzO5synOHgJ6Rm2L_CE6a5",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "English",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["english", "انجليزي", "إنجليزي", "انجلش", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/17A08ozQ1Mjkliy_E1oveg2qxewXusAmG",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "impprtant",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["impprtant", "important", "مهم", "ملفات مهمة", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1otE_Xs_bulwaMuhszzm27f-6AAHY9fMn",
+    "notes": "ملفات مهمة - الفرقة الأولى - الترم الأول"
+  },
+  {
+    "subject": "Information System",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["information system", "is", "نظم معلومات", "نظم المعلومات", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1kGg5IvKN-3WUzhnF9zx5JU19PM1uI-eS",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "Intro to Computer Science",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["intro to computer science", "intro", "cs", "مقدمة حاسبات", "مقدمة علوم حاسب", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1Cr4j_NF-eQ8CYdYeJJs4mqjvgMrpkCD6",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "Math0",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["math0", "math 0", "رياضة 0", "ماث 0", "رياضيات", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1AIMKTmTdO7RfhgzzTGvxPfqvb3xPU-40",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "Physics",
+    "year": "First year",
+    "semester": "First Semester",
+    "keywords": ["physics", "فيزياء", "فيزيكس", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1oLg3GaNxhehHQyEHNIlAoLAuloD5e3A3",
+    "notes": "الفرقة الأولى - الترم الأول (First year - First Semester)"
+  },
+  {
+    "subject": "DataBase",
+    "year": "First year",
+    "semester": "Second Semester",
+    "keywords": ["database", "db", "داتا بيز", "داتابيز", "قواعد بيانات", "قواعد البيانات", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1-g9ah_x2vUejr2Q6aWiija6zandp8_zv",
+    "notes": "الفرقة الأولى - الترم الثاني (First year - Second Semester)"
+  },
+  {
+    "subject": "Discrete math",
+    "year": "First year",
+    "semester": "Second Semester",
+    "keywords": ["discrete math", "discrete", "ديسكريت", "رياضيات متقطعة", "رياضة متقطعة", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1hXh-tDFE0IEMmxYG84iF39C8TZCm7edI",
+    "notes": "الفرقة الأولى - الترم الثاني (First year - Second Semester)"
+  },
+  {
+    "subject": "Linear Algebra",
+    "year": "First year",
+    "semester": "Second Semester",
+    "keywords": ["linear algebra", "linear", "جبر خطي", "لينير", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1CVO5jwhF84dAWe4egLUT_n5VlLsaOpK9",
+    "notes": "الفرقة الأولى - الترم الثاني (First year - Second Semester)"
+  },
+  {
+    "subject": "Statistics and Probability",
+    "year": "First year",
+    "semester": "Second Semester",
+    "keywords": ["statistics", "probability", "إحصاء", "احصاء", "احتمالات", "احصاء واحتمالات", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1SSX0T4LUR_sF9Gu2kw9Br5ExyERjeSMU",
+    "notes": "الفرقة الأولى - الترم الثاني (First year - Second Semester)"
+  },
+  {
+    "subject": "structured programming",
+    "year": "First year",
+    "semester": "Second Semester",
+    "keywords": ["structured programming", "programming", "برمجة", "برمجة هيكلية", "ستركتشر بروجرامنج", "c++", "سنة أولى"],
+    "link": "https://drive.google.com/drive/folders/1sl-XYmwi7l7i2jtG0thazR8ghjwtPBqK",
+    "notes": "الفرقة الأولى - الترم الثاني (First year - Second Semester)"
+  },
+  {
+    "subject": "اخلاقيات عمل د-عمرو ابراهيم",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["اخلاقيات عمل", "أخلاقيات عمل", "عمرو ابراهيم", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1kqgw90tLeobteQGW83OdN_oP_l7_gUJ_",
+    "notes": "الفرقة الثانية - الترم الأول (د/ عمرو ابراهيم)"
+  },
+  {
+    "subject": "ادارة اعمال",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["ادارة اعمال", "إدارة أعمال", "ادارة", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1rASWWGHX-VrJHgOB5VMGUxrG9nH-H0-4",
+    "notes": "الفرقة الثانية - الترم الأول (Second year - First Semester)"
+  },
+  {
+    "subject": "File Orgaization",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["file organization", "file orgaization", "files", "تنظيم ملفات", "فايل اورجنايزيشن", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1VlWvrND-zusWWjXHzVCoYrY7ZXLn5Z-k",
+    "notes": "الفرقة الثانية - الترم الأول (Second year - First Semester)"
+  },
+  {
+    "subject": "OOP",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["oop", "object oriented", "برمجة كائنية", "او او بي", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1BDn-16_LAHhd6ymH_hNzTvwjoGgHG8Yy",
+    "notes": "الفرقة الثانية - الترم الأول (Second year - First Semester)"
+  },
+  {
+    "subject": "SAD System Analysis & Design",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["sad", "system analysis", "analysis", "تحليل نظم", "تحليل وتصميم النظم", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1S58rygbw_gHX5K93-V0r54da8wIJX7n8",
+    "notes": "الفرقة الثانية - الترم الأول (Second year - First Semester)"
+  },
+  {
+    "subject": "Work Ethics",
+    "year": "Second year",
+    "semester": "First Semester",
+    "keywords": ["work ethics", "ethics", "اخلاقيات عمل", "أخلاقيات العمل", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1DVbetmPUaj4BwYZ3zWrAWNxXBuEPhr0u",
+    "notes": "الفرقة الثانية - الترم الأول (Second year - First Semester)"
+  },
+  {
+    "subject": "حقوق انسان",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["حقوق انسان", "حقوق الإنسان", "human rights", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1NleqMeLzXZftRtz_eJiGr5lFOAuDbprU",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "ضبط وتوكيد الجودة",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["ضبط وتوكيد الجودة", "جودة", "توكيد الجودة", "quality", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1AKKES9zoyvsYwTCFTQeEd05tUHKbXYqs",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "Assembly Languages",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["assembly", "assembly languages", "اسمبلي", "أسمبلي", "لغة التجميع", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1XVD10isl8voKUUuL-I0ZPV2PPFuQJbjG",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "Data Structure",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["data structure", "ds", "داتا ستركشر", "هياكل بيانات", "تراكيب بيانات", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1OOcBrhgPGtyxRbCHdZIRsP9sLQrSv_ok",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "Multimedia",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["multimedia", "مالتيميديا", "وسائط متعددة", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1TPfD23aj26mRF0IXFtDmeqayQUmV51Zr",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "Operation Research",
+    "year": "Second year",
+    "semester": "Second Semester",
+    "keywords": ["operation research", "or", "بحوث عمليات", "بحوث العمليات", "سنة تانية"],
+    "link": "https://drive.google.com/drive/folders/1dcRoidZwk46YU8f9ww_V2joqZ6NLiOLy",
+    "notes": "الفرقة الثانية - الترم الثاني (Second year - Second Semester)"
+  },
+  {
+    "subject": "Algorithms",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["algorithms", "algo", "الجوريزم", "خوارزميات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1ulxjGZ_zcikShZfpo8nyzuYh9WBqmtbO",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Computer Architecture",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["computer architecture", "architecture", "اركتكشر", "معمارية الحاسب", "تنظيم حاسبات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/18yOFCGB78BSGsO72FUycpMW80qDCPjUi",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Information Retrieval Systems",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["information retrieval", "ir", "استرجاع معلومات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1bUnFd0P2Ga_QaaGC1_w9U49ZSlNt2q9P",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Logical Programming",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["logical programming", "logic programming", "prolog", "برمجة منطقية", "لوجيك بروجرامنج", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1nN8jH_f6NRLeMuhbIbMr-oiyQ4JuVfWQ",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Software Engineering",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["software engineering", "se", "سوفتوير", "هندسة برمجيات", "هندسة البرمجيات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1H5T3I8SR4HPgRauFzbRt6JYIsI19JuL5",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Web Programming",
+    "year": "Third year",
+    "semester": "1st Semester",
+    "keywords": ["web programming", "web", "ويب", "برمجة ويب", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1oD1AOkQ3Z_RSOHfeMRrBmU6tn5lrUisw",
+    "notes": "الفرقة الثالثة - الترم الأول (Third year - 1st Semester)"
+  },
+  {
+    "subject": "Compiler",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["compiler", "compilers", "كومبايلر", "مترجمات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1KpXQiSwhBRrJX7pjoQcftipaAT4cEK1w",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "Computer Graphics",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["computer graphics", "graphics", "جرافيك", "جرافيكس", "رسوميات", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1MNn20KoFOKWqjGgio1907g2OpZfwqYPK",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "Data_Communication",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["data communication", "data_communication", "networks", "اتصالات بيانات", "شبكات", "داتا كوميونيكيشن", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1Uqn0WpNBvSO_MSZYvzuGKUMfjYb1fuGi",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "HCI",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["hci", "human computer interaction", "تفاعل الانسان والحاسب", "اتش سي اي", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1YqqhxJ0jka7CUSqjBJkZujE7cqrEDho3",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "Information Security (IS)",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["information security", "security", "is", "أمن معلومات", "امن معلومات", "سيكيورتي", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1tKlzO24S5Yav9mYeS7qd7CWgvYjS36uS",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "Mobile application",
+    "year": "Third year",
+    "semester": "2nd Semester",
+    "keywords": ["mobile application", "mobile", "android", "موبايل", "تطبيقات موبايل", "سنة تالتة"],
+    "link": "https://drive.google.com/drive/folders/1JfDCDZGipYgz8tR6CNIvFed745upXfuK",
+    "notes": "الفرقة الثالثة - الترم الثاني (Third year - 2nd Semester)"
+  },
+  {
+    "subject": "E-Business",
+    "year": "Fourth year",
+    "semester": "First Semester",
+    "keywords": ["e-business", "ebusiness", "تجارة الكترونية", "اي بيزنس", "سنة رابعة"],
+    "link": "https://drive.google.com/drive/folders/12rSWyx9eDAkIdgPsuelz8HY9IQn7cGXc",
+    "notes": "الفرقة الرابعة - الترم الأول (يحتوي على: ماتريال الدكتور، ملخص الماده)"
+  },
+  {
+    "subject": "Artificial Intelligence (AI)",
+    "year": "Fourth year",
+    "semester": "First Semester",
+    "keywords": ["artificial intelligence", "ai", "ذكاء اصطناعي", "الذكاء الاصطناعي", "ايه اي", "سنة رابعة"],
+    "link": "https://drive.google.com/drive/folders/1PRonOGWMWxPENSD6ldDIi0caAhLHUMBo",
+    "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)"
+  },
+  {
+    "subject": "Computer Programming Language",
+    "year": "Fourth year",
+    "semester": "First Semester",
+    "keywords": ["computer programming language", "programming language", "لغات برمجة", "سنة رابعة"],
+    "link": "https://drive.google.com/drive/folders/16BXpOxt3DzizeM69AsArpog6PePbykbf",
+    "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)"
+  },
+  {
+    "subject": "Dynamic Languages",
+    "year": "Fourth year",
+    "semester": "First Semester",
+    "keywords": ["dynamic languages", "dynamic", "لغات ديناميكية", "دايناميك", "سنة رابعة"],
+    "link": "https://drive.google.com/drive/folders/1zm3ETg56isBaRRHXjum45uSyvyMYQ9Fv",
+    "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)"
+  },
+  {
+    "subject": "Operating Systems Theory",
+    "year": "Fourth year",
+    "semester": "First Semester",
+    "keywords": ["operating systems", "os", "نظم تشغيل", "انظمة تشغيل", "او اس", "سنة رابعة"],
+    "link": "https://drive.google.com/drive/folders/1t5_pXwA326dUFftTghmNRYVSpr3BicT4",
+    "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)"
+  }
+]
