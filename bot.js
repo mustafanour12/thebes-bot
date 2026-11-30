@@ -139,6 +139,23 @@ function buildSubjectsView(links, yearIdx, semIdx) {
   };
 }
 
+/** Notify admin when a non-admin user interacts with the bot. */
+bot.use(async (ctx, next) => {
+  if (ADMIN_USER_ID && ctx.from && String(ctx.from.id) !== ADMIN_USER_ID) {
+    const name = [ctx.from.first_name, ctx.from.last_name].filter(Boolean).join(" ") || "Unknown";
+    const username = ctx.from.username ? `@${ctx.from.username}` : "بدون يوزرنيم";
+    const action = ctx.message?.text || ctx.callbackQuery?.data || "تفاعل آخر";
+
+    bot.api
+      .sendMessage(
+        ADMIN_USER_ID,
+        `🔔 مستخدم جديد استخدم البوت:\n👤 الاسم: ${name} (${username})\n🆔 ID: ${ctx.from.id}\n💬 الرسالة/الأمر: ${action}`
+      )
+      .catch((err) => console.warn("Failed to notify admin:", err?.message || err));
+  }
+  await next();
+});
+
 bot.command("start", async (ctx) => {
   const links = loadLinks();
   const menu = buildYearsMenu(links);
@@ -282,6 +299,7 @@ async function askGemini(userMessage, systemPrompt) {
         config: {
           systemInstruction: systemPrompt,
           temperature: 0.2,
+          abortSignal: AbortSignal.timeout(8000),
         },
       });
       if (response.text?.trim()) {
@@ -295,10 +313,18 @@ async function askGemini(userMessage, systemPrompt) {
   throw lastError || new Error("No Gemini model returned a response.");
 }
 
+const processingUsers = new Set();
+
 bot.on("message:text", async (ctx) => {
+  const userId = ctx.from?.id;
+  if (userId && processingUsers.has(userId)) {
+    return;
+  }
+
   const userMessage = ctx.message.text.trim();
   const links = loadLinks();
 
+  if (userId) processingUsers.add(userId);
   await ctx.replyWithChatAction("typing");
 
   const systemPrompt = `أنت مساعد طلابي ذكي على تليجرام تتكلم بالمصري بشكل ودود ومختصر.
@@ -318,6 +344,8 @@ ${JSON.stringify(links, null, 2)}
   } catch (err) {
     console.error("Gemini API error:", err);
     await ctx.reply("⚠️ حصلت مشكلة مؤقتة وأنا بكلم Gemini API. اتأكد من المفتاح في ملف .env أو جرب تاني.");
+  } finally {
+    if (userId) processingUsers.delete(userId);
   }
 });
 
