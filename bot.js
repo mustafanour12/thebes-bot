@@ -160,15 +160,23 @@ bot.command("start", async (ctx) => {
   const links = loadLinks();
   const menu = buildYearsMenu(links);
 
+  const commands = [
+    "📌 الأوامر:",
+    "/list - عرض قائمة الفرق والمواد",
+  ];
+  if (isAdmin(ctx)) {
+    commands.push(
+      "/add اسم المادة | اللينك | ملاحظات - إضافة مادة",
+      "/del اسم المادة - حذف مادة"
+    );
+  }
+
   await ctx.reply(
     [
       "أهلاً بيك في بوت أكاديمية طيبة! 👋",
       "تقدر تسألني عن أي مادة باسمها أو بالعامية، أو تختار فرقتك من القائمة تحت 👇",
       "",
-      "📌 الأوامر:",
-      "/list - عرض قائمة الفرق والمواد",
-      "/add اسم المادة | اللينك | ملاحظات - إضافة مادة",
-      "/del اسم المادة - حذف مادة",
+      ...commands,
     ].join("\n"),
     { reply_markup: menu.keyboard }
   );
