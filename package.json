@@ -5,7 +5,9 @@
   "main": "bot.js",
   "type": "module",
   "scripts": {
-    "start": "node bot.js"
+    "start": "node bot.js",
+    "sync": "node scripts/sync-drive.js",
+    "sync:download": "node scripts/sync-drive.js --download"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
