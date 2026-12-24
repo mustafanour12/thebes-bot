@@ -4795,6 +4795,7 @@
     ],
     "link": "https://drive.google.com/drive/folders/12rSWyx9eDAkIdgPsuelz8HY9IQn7cGXc",
     "notes": "الفرقة الرابعة - الترم الأول (يحتوي على: ماتريال الدكتور، ملخص الماده)",
+    "doctor": "Dr. Islam Samir",
     "folderId": "12rSWyx9eDAkIdgPsuelz8HY9IQn7cGXc",
     "categories": [
       {
@@ -4871,6 +4872,11 @@
             "type": "File"
           },
           {
+            "id": "1KEX4QNvx5MFfAAEyovnagMJNld12PPZw",
+            "name": "EBusiness Questions Only.pdf",
+            "type": "File"
+          },
+          {
             "id": "1sZwUEi56oamGCezBEWgV3H0G2T9cqB-l",
             "name": "ERP_Lec3_Bilingual_Study_Guide.pdf",
             "type": "File"
@@ -4882,8 +4888,7 @@
           }
         ]
       }
-    ],
-    "doctor": "Dr. Islam Samir"
+    ]
   },
   {
     "subject": "Artificial Intelligence (AI)",
@@ -4902,6 +4907,7 @@
     ],
     "link": "https://drive.google.com/drive/folders/1PRonOGWMWxPENSD6ldDIi0caAhLHUMBo",
     "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)",
+    "doctor": "Dr. Ibrahim Selim",
     "folderId": "1PRonOGWMWxPENSD6ldDIi0caAhLHUMBo",
     "categories": [
       {
@@ -4999,8 +5005,7 @@
           }
         ]
       }
-    ],
-    "doctor": "Dr. Ibrahim Selim"
+    ]
   },
   {
     "subject": "Computer Programming Language",
@@ -5017,6 +5022,7 @@
     ],
     "link": "https://drive.google.com/drive/folders/16BXpOxt3DzizeM69AsArpog6PePbykbf",
     "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)",
+    "doctor": "Dr. Sherif Mohamed Sobhy",
     "folderId": "16BXpOxt3DzizeM69AsArpog6PePbykbf",
     "categories": [
       {
@@ -5035,77 +5041,166 @@
         ]
       },
       {
-        "name": "Chapter 1",
+        "name": "Final / Lec 1",
         "files": [
           {
-            "id": "17EU4jaLdT4Zkxig9cnpcb2cOJ2A626iB",
+            "id": "16Y_wiYwC6hMni6JLA1nYz9Q_xhtxNc4Q",
             "name": "Answer Lec 1.pdf",
             "type": "File"
           },
           {
-            "id": "1j5OSbjQ7mjZM_5S3rDl4CHNeoxu9MdAl",
+            "id": "13PF70kKAH7veLMroV4ryv1B2MScI5Ci6",
             "name": "Lec 1.pdf",
             "type": "File"
           },
           {
-            "id": "1KTMe45vxh8b_Cn8Nx6a7oIik64oQxCp7",
+            "id": "1RIYQJ6fxlLOPlfRIROVERCXnAEeuB1fs",
             "name": "Problem Lec 1.pdf",
             "type": "File"
           }
         ]
       },
       {
-        "name": "Chapter 2",
+        "name": "Final / Lec 2_1",
         "files": [
           {
-            "id": "1SX7zlNejms-tDl2zH9KbOA_tFh5eerzb",
+            "id": "1Hd8XXJK9mHwiu4YOchWHgfw2V2gOikWI",
             "name": "Answer Lec 2_1.pdf",
             "type": "File"
           },
           {
-            "id": "1NbRzSiZCiy0NMia6RKIWsbOfaJiEiw4u",
-            "name": "Answer Lec 2_2.pdf",
-            "type": "File"
-          },
-          {
-            "id": "1eNk0_sG-5mGIdWWXbTT7-JMbaffL5vwY",
-            "name": "Answer Lec 2_3.pdf",
-            "type": "File"
-          },
-          {
-            "id": "1u_0yMiqwrOSi-H1IofhaQb9WUZPltQb7",
+            "id": "1ctU152blnGwQzVaBi6VaRuHyiSajmNc4",
             "name": "Lec 2_1.pdf",
             "type": "File"
           },
           {
-            "id": "1j9e7S1ttNJJuZT0mpt0G_fpNOFJad9zZ",
+            "id": "1U7GJmRgIImN3QEgaxY_YeOWfqPx28DUn",
+            "name": "Problem Lec 2_1.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 2_2",
+        "files": [
+          {
+            "id": "1erXQONADwSlnG8wop8Wp1Jb8c_ycXSTv",
+            "name": "Answer Lec 2_2.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1JSJBMlh7Lx8lHlqEId5CvddOc_VKInVl",
             "name": "Lec 2_2.pdf",
             "type": "File"
           },
           {
-            "id": "1H_e53bpFM5BABtNiJmG-4lCMFvBUEJ38",
-            "name": "Lec 2_3.pdf",
-            "type": "File"
-          },
-          {
-            "id": "193iM-ImP3mX9kyYwwG2MAAfxa_Yj6GdR",
-            "name": "Problem Lec 2_1.pdf",
-            "type": "File"
-          },
-          {
-            "id": "1e9_LV3X823Ouz3iBEZSMp7fRJcJxU3LH",
+            "id": "1Cf1PtDSde_1EEbvS-R7RFU5JQXI-mC2K",
             "name": "Problem Lec 2_2.pdf",
             "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 3_1",
+        "files": [
+          {
+            "id": "1Y-3ywbJUWaEpFJdGNknt1bgg7vQVEsn3",
+            "name": "Answer of Iec 3_1.pdf",
+            "type": "File"
           },
           {
-            "id": "1ZywAZI9QAPKXPhO_ggj0-fIbrMEuEVbF",
-            "name": "Problem Lec 2_3.pdf",
+            "id": "1FBKNkt99OnLcDof4gQnIOxGYJlGw_pf_",
+            "name": "Lec 3_1.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1YvFVGBvw_IL8wlrCRD0yOKGbdSzBmBxY",
+            "name": "Problem of Iec 3_1.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 3_2",
+        "files": [
+          {
+            "id": "1zLEhHrq4SZS3VZhrInesmPX-SJBxvYz_",
+            "name": "Answer 3_2.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1m8pNqRV8eM2V-9MTLQZCPYANBLFE2vEF",
+            "name": "Lec 3_2.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1IBrg1vQFIwbsJ2aJIDv9aJKoN6JNxI3t",
+            "name": "Problems 3_2.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 3_3",
+        "files": [
+          {
+            "id": "14S790XEqOkqqJ__BY7jVxPxl0_W3T319",
+            "name": "Answer Lec 3_3.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1pPlJHvqy_HUZDOEEYSu9T7kdou8NEpqe",
+            "name": "Lec 3_3.pdf",
+            "type": "File"
+          },
+          {
+            "id": "11lm7ecXe2fKLekEXUUhQMuulh-kAcGXT",
+            "name": "Problems Lec 3_3.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 3_4",
+        "files": [
+          {
+            "id": "1Cx2YUO8cceJoVmNF8-xu7DPBPo-dzBKP",
+            "name": "Answer Chapter 3_4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "15Hk8j7fq8SenHmUYmmAh4__Fpdx_EBfw",
+            "name": "Lec 3_4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "16RDI_xXJl9cP6XIJ0xbYZf6H69Au_lGj",
+            "name": "Problem Chapter 3_4.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Final / Lec 4",
+        "files": [
+          {
+            "id": "1DyiRc7kDsgWFG9JwV83m1set6mvfp2w8",
+            "name": "Answer of Lec 4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "19BhCPTglgEqGt8kwUW_ZFuInho3OY7zU",
+            "name": "Lec 4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1xkPX5S9enFy8u6fR-l3UxYx-Z--K9dDw",
+            "name": "Problem of Lec 4.pdf",
             "type": "File"
           }
         ]
       }
-    ],
-    "doctor": "Dr. Sherif Mohamed Sobhy"
+    ]
   },
   {
     "subject": "Dynamic Languages",
@@ -5123,6 +5218,7 @@
     ],
     "link": "https://drive.google.com/drive/folders/1zm3ETg56isBaRRHXjum45uSyvyMYQ9Fv",
     "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)",
+    "doctor": "Dr. Sherif Mohamed Sobhy",
     "folderId": "1zm3ETg56isBaRRHXjum45uSyvyMYQ9Fv",
     "categories": [
       {
@@ -5209,14 +5305,43 @@
         "name": "Chapter 3",
         "files": [
           {
+            "id": "1bnlPH3BwNqxXhtXZTQ72NuE--5CZKir1",
+            "name": "Answer Chapter 3.pdf",
+            "type": "File"
+          },
+          {
             "id": "1kRvW0kkCx6GcRsCdj1-BEVbY1Ai9vcRW",
             "name": "Chapter 3.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1AQTnPURDxrio0ZlMLpviGT6Ys5DkZcEp",
+            "name": "Problems Chapter 3.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "Chapter 4",
+        "files": [
+          {
+            "id": "1xX6GjlOgBoipaZytrgyRhSaTrcgI7cuY",
+            "name": "اجابة Chapter 4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1hQUgKMfV0wOCauCi_ohzn7Y374fShpqT",
+            "name": "اسئلة Chapter 4.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1paY4jS43gjdeqFBjoOQIZ7HsxevTE5e3",
+            "name": "Chapter 4.pdf",
             "type": "File"
           }
         ]
       }
-    ],
-    "doctor": "Dr. Sherif Mohamed Sobhy"
+    ]
   },
   {
     "subject": "Operating Systems Theory",
@@ -5235,6 +5360,7 @@
     ],
     "link": "https://drive.google.com/drive/folders/1t5_pXwA326dUFftTghmNRYVSpr3BicT4",
     "notes": "الفرقة الرابعة - الترم الأول (Fourth year - First Semester)",
+    "doctor": "Dr. Magdy Abdel-Barr",
     "folderId": "1t5_pXwA326dUFftTghmNRYVSpr3BicT4",
     "categories": [
       {
@@ -5259,6 +5385,21 @@
             "id": "1dBtqCF9ROA22Ai0eWq_Ih6PQXuAXhPWv",
             "name": "lecture 6-.pptx",
             "type": "File"
+          },
+          {
+            "id": "1FPSWJsz8nOsEZudqZIBhXoP6vvR9vvVU",
+            "name": "lecture 7- -مختصر.pptx",
+            "type": "File"
+          },
+          {
+            "id": "1H3BmqIGGP20Y5kCaECAV1JZoikjb51G-",
+            "name": "lecture 8 - مختصر.pptx",
+            "type": "File"
+          },
+          {
+            "id": "1DhaNXViOKjOzVZPr3QxlmPVCCk1ZrqPP",
+            "name": "lecture-4-copy.ppt",
+            "type": "File"
           }
         ]
       },
@@ -5281,8 +5422,27 @@
             "type": "File"
           }
         ]
+      },
+      {
+        "name": "exam",
+        "files": [
+          {
+            "id": "1Rv8XeQw5mIrZPhBCK0UfmFdady7Oh-70",
+            "name": "نظريات نظم التشغيل_theory of operating systems (1).pdf",
+            "type": "File"
+          },
+          {
+            "id": "124e3s_uufkIwkcANUtYUMeeUrUx7kti-",
+            "name": "OS_Exam_Questions.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1ruuRlypEKgffORCMjLWGuEiTc0Cz8GNc",
+            "name": "os.pdf",
+            "type": "File"
+          }
+        ]
       }
-    ],
-    "doctor": "Dr. Magdy Abdel-Barr"
+    ]
   }
 ]

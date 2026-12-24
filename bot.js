@@ -28,28 +28,50 @@ if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE") {
 export const bot = new Bot(TELEGRAM_BOT_TOKEN);
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-/** In-memory cache of Drive fileId -> Telegram file_id for instant re-sends. */
+/** Bounded in-memory cache of Drive fileId -> Telegram file_id for instant re-sends. */
 const telegramFileIdCache = new Map();
+const MAX_FILE_ID_CACHE = 500;
+/** Coalesce concurrent downloads of the same Drive fileId to avoid duplicate bandwidth & RAM spikes. */
+const inFlightDownloads = new Map();
+
 const FILES_PER_PAGE = 10;
 const MAX_BATCH_SEND = 15;
+const BATCH_TIME_BUDGET_MS = process.env.VERCEL ? 7500 : 45000;
 
-/** Read organized materials catalog from materials.json (falling back to links.json). */
+let cachedMaterials = null;
+let cachedCompactCatalogJson = null;
+
+function cacheTelegramFileId(driveFileId, telegramFileId) {
+  if (!driveFileId || !telegramFileId) return;
+  if (telegramFileIdCache.size >= MAX_FILE_ID_CACHE) {
+    const oldestKey = telegramFileIdCache.keys().next().value;
+    telegramFileIdCache.delete(oldestKey);
+  }
+  telegramFileIdCache.set(driveFileId, telegramFileId);
+}
+
+/** Read and cache organized materials catalog from materials.json (falling back to links.json). */
 function loadMaterials() {
+  if (cachedMaterials) return cachedMaterials;
   try {
     if (fs.existsSync(MATERIALS_FILE)) {
       const raw = fs.readFileSync(MATERIALS_FILE, "utf8");
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed)) {
+        cachedMaterials = parsed;
+        return cachedMaterials;
+      }
     }
     if (fs.existsSync(LINKS_FILE)) {
       const raw = fs.readFileSync(LINKS_FILE, "utf8");
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return parsed.map((item) => ({
+        cachedMaterials = parsed.map((item) => ({
           ...item,
           folderId: extractFolderId(item.link),
           categories: [],
         }));
+        return cachedMaterials;
       }
     }
     return [];
@@ -101,6 +123,13 @@ function getFileIcon(name = "") {
 function truncateLabel(text, maxLen = 42) {
   if (text.length <= maxLen) return text;
   return `${text.slice(0, maxLen - 1)}…`;
+}
+
+function escapeHtml(text = "") {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 function buildYearsMenu(materials) {
@@ -203,9 +232,9 @@ function buildSubjectCategoriesMenu(materials, subjIdx) {
     }
     keyboard.text("🏠 كل الفرق", "back:years");
     return {
-      text: `📘 *${item.subject}*\n${item.doctor ? `👨‍🏫 ${item.doctor}\n` : ""}${item.notes ? `📝 ${item.notes}\n` : ""}\n⚠️ مفيش ملفات مفهرسة للمادة دي حالياً.`,
+      text: `📘 <b>${escapeHtml(item.subject)}</b>\n${item.doctor ? `👨‍🏫 ${escapeHtml(item.doctor)}\n` : ""}${item.notes ? `📝 ${escapeHtml(item.notes)}\n` : ""}\n⚠️ مفيش ملفات مفهرسة للمادة دي حالياً.`,
       keyboard,
-      parseMode: "Markdown",
+      parseMode: "HTML",
     };
   }
 
@@ -284,7 +313,7 @@ function buildCategoryFilesMenu(materials, subjIdx, catIdx, page = 0, singleCate
   };
 }
 
-/** Download a file from Google Drive (or use cached Telegram file_id) and send it to chat. */
+/** Download a file from Google Drive (deduplicated) or use cached Telegram file_id, then send it. */
 async function sendMaterialFile(ctx, item, category, file) {
   const caption = `📘 ${item.subject} — ${category.name}\n📄 ${file.name}`;
   const cachedTelegramId = telegramFileIdCache.get(file.id);
@@ -294,17 +323,29 @@ async function sendMaterialFile(ctx, item, category, file) {
     return;
   }
 
-  await ctx.replyWithChatAction("upload_document");
-  const { buffer, fileName, tooLarge, directUrl } = await downloadDriveFile(
-    file.id,
-    file.name,
-    file.type
-  );
+  await ctx.replyWithChatAction("upload_document").catch(() => {});
+
+  let downloadPromise = inFlightDownloads.get(file.id);
+  if (!downloadPromise) {
+    downloadPromise = downloadDriveFile(file.id, file.name, file.type).finally(
+      () => inFlightDownloads.delete(file.id)
+    );
+    inFlightDownloads.set(file.id, downloadPromise);
+  }
+
+  const { buffer, fileName, tooLarge, directUrl } = await downloadPromise;
+
+  // Another concurrent request may have finished uploading & cached the file_id while we waited.
+  const newlyCachedId = telegramFileIdCache.get(file.id);
+  if (newlyCachedId) {
+    await ctx.replyWithDocument(newlyCachedId, { caption });
+    return;
+  }
 
   if (tooLarge || !buffer) {
     await ctx.reply(
-      `⚠️ الملف *${file.name}* حجمه أكبر من حد تليجرام (50 ميجا).\nتقدر تحمله مباشرة من هنا:\n${directUrl}`,
-      { parse_mode: "Markdown" }
+      `⚠️ الملف <b>${escapeHtml(file.name)}</b> حجمه أكبر من حد تليجرام (50 ميجا).\nتقدر تحمله مباشرة من هنا:\n${directUrl}`,
+      { parse_mode: "HTML" }
     );
     return;
   }
@@ -314,11 +355,41 @@ async function sendMaterialFile(ctx, item, category, file) {
   });
 
   if (sent?.document?.file_id) {
-    telegramFileIdCache.set(file.id, sent.document.file_id);
+    cacheTelegramFileId(file.id, sent.document.file_id);
   }
 }
 
-/** Log every user interaction and notify admin when a non-admin user interacts with the bot. */
+let lastAdminNotifyAt = 0;
+const ADMIN_NOTIFY_COOLDOWN_MS = 1000;
+
+/** Send a concise admin notification for key actions (start, list, downloads) with rate-limit protection. */
+async function notifyAdmin(ctx, actionSummary) {
+  if (!ADMIN_USER_ID || !ctx.from || String(ctx.from.id) === ADMIN_USER_ID) {
+    return;
+  }
+
+  const now = Date.now();
+  if (now - lastAdminNotifyAt < ADMIN_NOTIFY_COOLDOWN_MS) {
+    return;
+  }
+  lastAdminNotifyAt = now;
+
+  const name =
+    [ctx.from.first_name, ctx.from.last_name].filter(Boolean).join(" ") ||
+    "Unknown";
+  const username = ctx.from.username ? `@${ctx.from.username}` : "بدون يوزرنيم";
+
+  await bot.api
+    .sendMessage(
+      ADMIN_USER_ID,
+      `🔔 ${actionSummary}\n👤 ${name} (${username})\n🆔 ID: ${ctx.from.id}`
+    )
+    .catch((err) =>
+      console.warn("Failed to notify admin:", err?.message || err)
+    );
+}
+
+/** Log user interactions to server console without blocking responses. */
 bot.use(async (ctx, next) => {
   if (ctx.from) {
     const name =
@@ -330,17 +401,6 @@ bot.use(async (ctx, next) => {
     console.log(
       `[USAGE] ${new Date().toISOString()} | ${name} (${username}) [ID: ${ctx.from.id}] -> ${action}`
     );
-
-    if (ADMIN_USER_ID && String(ctx.from.id) !== ADMIN_USER_ID) {
-      await bot.api
-        .sendMessage(
-          ADMIN_USER_ID,
-          `🔔 مستخدم استخدم البوت:\n👤 الاسم: ${name} (${username})\n🆔 ID: ${ctx.from.id}\n💬 الرسالة/الأمر: ${action}`
-        )
-        .catch((err) =>
-          console.warn("Failed to notify admin:", err?.message || err)
-        );
-    }
   }
   await next();
 });
@@ -349,24 +409,33 @@ bot.command("start", async (ctx) => {
   const materials = loadMaterials();
   const menu = buildYearsMenu(materials);
 
-  await ctx.reply(
-    [
-      "أهلاً بيك في بوت أكاديمية طيبة! 👋",
-      "تقدر تسألني عن أي مادة أو ميدتيرم أو ملخص وهبعتلك الملفات مباشرة، أو تختار فرقتك من القائمة تحت 👇",
-    ].join("\n"),
-    { reply_markup: menu.keyboard }
-  );
+  await Promise.all([
+    ctx.reply(
+      [
+        "أهلاً بيك في بوت أكاديمية طيبة! 👋",
+        "تقدر تسألني عن أي مادة أو ميدتيرم أو ملخص وهبعتلك الملفات مباشرة، أو تختار فرقتك من القائمة تحت 👇",
+      ].join("\n"),
+      { reply_markup: menu.keyboard }
+    ),
+    notifyAdmin(ctx, "🚀 دخل البوت (/start)"),
+  ]);
 });
 
 bot.command("list", async (ctx) => {
   const materials = loadMaterials();
   if (materials.length === 0) {
-    await ctx.reply("مفيش مواد مضافة حالياً.");
+    await Promise.all([
+      ctx.reply("مفيش مواد مضافة حالياً."),
+      notifyAdmin(ctx, "📚 فتح القائمة (/list)"),
+    ]);
     return;
   }
 
   const menu = buildYearsMenu(materials);
-  await ctx.reply(menu.text, { reply_markup: menu.keyboard });
+  await Promise.all([
+    ctx.reply(menu.text, { reply_markup: menu.keyboard }),
+    notifyAdmin(ctx, "📚 فتح القائمة (/list)"),
+  ]);
 });
 
 bot.callbackQuery("noop", async (ctx) => {
@@ -457,12 +526,13 @@ bot.callbackQuery(/^file:(\d+):(\d+):(\d+)$/, async (ctx) => {
 
   try {
     await sendMaterialFile(ctx, item, category, file);
+    await notifyAdmin(ctx, `📥 حمّل ملف: ${item.subject} — ${file.name}`);
   } catch (err) {
     console.error("Failed to send file:", err);
     const fallbackUrl = `https://drive.google.com/file/d/${file.id}/view`;
     await ctx.reply(
-      `⚠️ حصلت مشكلة أثناء إرسال *${file.name}*.\nتقدر تفتحه مباشرة من هنا:\n${fallbackUrl}`,
-      { parse_mode: "Markdown" }
+      `⚠️ حصلت مشكلة أثناء إرسال <b>${escapeHtml(file.name)}</b>.\nتقدر تفتحه مباشرة من هنا:\n${fallbackUrl}`,
+      { parse_mode: "HTML" }
     );
   }
 });
@@ -481,22 +551,54 @@ bot.callbackQuery(/^sendcat:(\d+):(\d+)$/, async (ctx) => {
     return;
   }
 
+  if (files.length > MAX_BATCH_SEND) {
+    await ctx.answerCallbackQuery({
+      text: `القسم فيه ${files.length} ملف، اختار الملفات اللي محتاجها من القائمة.`,
+      show_alert: true,
+    });
+    return;
+  }
+
   await ctx.answerCallbackQuery({
     text: `📦 جاري إرسال ${files.length} ملف...`,
   });
 
-  const statusMsg = await ctx.reply(
-    `📦 جاري إرسال ملفات *${item.subject} — ${category.name}* (${files.length} ملف)...`,
-    { parse_mode: "Markdown" }
-  );
+  const [statusMsg] = await Promise.all([
+    ctx.reply(
+      `📦 جاري إرسال ملفات <b>${escapeHtml(item.subject)} — ${escapeHtml(category.name)}</b> (${files.length} ملف)...`,
+      { parse_mode: "HTML" }
+    ),
+    notifyAdmin(
+      ctx,
+      `📦 حمّل قسم: ${item.subject} — ${category.name} (${files.length} ملف)`
+    ),
+  ]);
 
-  for (const file of files) {
+  const startedAt = Date.now();
+  let sentCount = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    if (i > 0 && Date.now() - startedAt > BATCH_TIME_BUDGET_MS) {
+      const remaining = files
+        .slice(i)
+        .map((f) => `• ${escapeHtml(f.name)}: https://drive.google.com/file/d/${f.id}/view`)
+        .join("\n");
+      await ctx.reply(
+        `⏱️ تم إرسال ${sentCount} ملفات، وباقي الملفات تقدر تحملها مباشرة أو تضغط عليها من القائمة:\n${remaining}`,
+        { parse_mode: "HTML", link_preview_options: { is_disabled: true } }
+      );
+      break;
+    }
+
     try {
       await sendMaterialFile(ctx, item, category, file);
+      sentCount++;
     } catch (err) {
       console.error(`Batch send failed for ${file.name}:`, err);
       await ctx.reply(
-        `⚠️ تعذر إرسال ${file.name}: https://drive.google.com/file/d/${file.id}/view`
+        `⚠️ تعذر إرسال ${escapeHtml(file.name)}: https://drive.google.com/file/d/${file.id}/view`,
+        { parse_mode: "HTML", link_preview_options: { is_disabled: true } }
       );
     }
   }
@@ -505,8 +607,8 @@ bot.callbackQuery(/^sendcat:(\d+):(\d+)$/, async (ctx) => {
     .editMessageText(
       ctx.chat.id,
       statusMsg.message_id,
-      `✅ تم إرسال ملفات *${item.subject} — ${category.name}* بالكامل!`,
-      { parse_mode: "Markdown" }
+      `✅ تم إرسال ${sentCount} من ${files.length} ملف في <b>${escapeHtml(item.subject)} — ${escapeHtml(category.name)}</b>!`,
+      { parse_mode: "HTML" }
     )
     .catch(() => {});
 });
@@ -545,9 +647,10 @@ async function askGemini(userMessage, systemPrompt) {
   throw lastError || new Error("No Gemini model returned a response.");
 }
 
-/** Build a compact catalog summary for Gemini without exceeding token limits. */
-function buildCompactCatalog(materials) {
-  return materials.map((m, idx) => ({
+/** Build and cache a compact catalog JSON string for Gemini without exceeding token limits. */
+function getCompactCatalogJson(materials) {
+  if (cachedCompactCatalogJson) return cachedCompactCatalogJson;
+  const compact = materials.map((m, idx) => ({
     idx,
     subject: m.subject,
     year: m.year,
@@ -562,26 +665,84 @@ function buildCompactCatalog(materials) {
       sampleFiles: (c.files || []).slice(0, 5).map((f) => f.name),
     })),
   }));
+  cachedCompactCatalogJson = JSON.stringify(compact);
+  return cachedCompactCatalogJson;
+}
+
+/** Fast local lookup for unambiguous subject or keyword queries to save Gemini quota & latency. */
+function findLocalSubjectMatch(userMessage, materials) {
+  const normalized = userMessage
+    .toLowerCase()
+    .replace(/[؟?!.,،]+/g, " ")
+    .trim();
+  if (!normalized || normalized.length < 2) return null;
+
+  const matches = [];
+  materials.forEach((m, idx) => {
+    const subjectLower = (m.subject || "").toLowerCase();
+    const keywords = (m.keywords || []).map((k) => k.toLowerCase());
+    if (
+      subjectLower === normalized ||
+      keywords.some((k) => k === normalized)
+    ) {
+      matches.push(idx);
+    }
+  });
+
+  return matches.length === 1 ? matches[0] : null;
 }
 
 const processingUsers = new Set();
+const userLastGeminiAt = new Map();
+const USER_GEMINI_COOLDOWN_MS = 1500;
 
 bot.on("message:text", async (ctx) => {
   const userId = ctx.from?.id;
   if (userId && processingUsers.has(userId)) {
+    await ctx.reply("⏳ لسه برد على رسالتك اللي فاتت، ثواني...");
     return;
   }
 
   const userMessage = ctx.message.text.trim();
   const materials = loadMaterials();
-  const compactCatalog = buildCompactCatalog(materials);
 
-  if (userId) processingUsers.add(userId);
+  const localSubjIdx = findLocalSubjectMatch(userMessage, materials);
+  if (localSubjIdx !== null) {
+    const menu = buildSubjectCategoriesMenu(materials, localSubjIdx);
+    if (menu) {
+      await Promise.all([
+        ctx.reply(`ملفات المادة جاهزة 👇\n\n${menu.text}`, {
+          reply_markup: menu.keyboard,
+          ...(menu.parseMode ? { parse_mode: menu.parseMode } : {}),
+        }),
+        notifyAdmin(
+          ctx,
+          `💬 سأل عن مادة: ${truncateLabel(userMessage, 80)}\n📘 النتيجة: ${materials[localSubjIdx]?.subject || ""}`
+        ),
+      ]);
+      return;
+    }
+  }
+
+  if (userId) {
+    const lastCall = userLastGeminiAt.get(userId) || 0;
+    if (Date.now() - lastCall < USER_GEMINI_COOLDOWN_MS) {
+      await ctx.reply("⏳ استنى ثانية واحدة وجرب تبعت سؤالك تاني.");
+      return;
+    }
+    userLastGeminiAt.set(userId, Date.now());
+    if (userLastGeminiAt.size > 1000) {
+      userLastGeminiAt.clear();
+    }
+    processingUsers.add(userId);
+  }
+
+  const compactCatalogJson = getCompactCatalogJson(materials);
 
   const systemPrompt = `أنت مساعد طلابي ذكي على تليجرام تتكلم بالمصري بشكل ودود ومختصر.
 مهمتك مساعدة المستخدم في الوصول لملفات المواد الدراسية من الفهرس التالي فقط:
 
-${JSON.stringify(compactCatalog)}
+${compactCatalogJson}
 
 القواعد:
 1. لو المستخدم سأل عن مادة موجودة في الفهرس (حتى لو كتب الاسم باختصار أو بالعامية أو بغلط إملائي بسيط)، رد عليه بجملة لطيفة إن ملفات المادة جاهزة، وفي آخر سطر في ردك اكتب التاج ده بالضبط بدون أي كلام بعده:
@@ -610,15 +771,33 @@ ${JSON.stringify(compactCatalog)}
           : buildSubjectCategoriesMenu(materials, subjIdx);
 
       if (menu) {
-        const combinedText = cleanText
-          ? `${cleanText}\n\n${menu.text}`
+        const safeCleanText =
+          menu.parseMode === "HTML" ? escapeHtml(cleanText) : cleanText;
+        const combinedText = safeCleanText
+          ? `${safeCleanText}\n\n${menu.text}`
           : menu.text;
-        await ctx.reply(combinedText, { reply_markup: menu.keyboard });
+        await Promise.all([
+          ctx.reply(combinedText, {
+            reply_markup: menu.keyboard,
+            ...(menu.parseMode ? { parse_mode: menu.parseMode } : {}),
+          }),
+          notifyAdmin(
+            ctx,
+            `🤖 شات Gemini:\n❓ ${truncateLabel(userMessage, 80)}\n💬 ${truncateLabel(cleanText || materials[subjIdx]?.subject || "قائمة المادة", 120)}`
+          ),
+        ]);
         return;
       }
     }
 
-    await ctx.reply(cleanText || "اكتب /list عشان تشوف المواد المتاحة.");
+    const finalReply = cleanText || "اكتب /list عشان تشوف المواد المتاحة.";
+    await Promise.all([
+      ctx.reply(finalReply),
+      notifyAdmin(
+        ctx,
+        `🤖 شات Gemini:\n❓ ${truncateLabel(userMessage, 80)}\n💬 ${truncateLabel(finalReply, 120)}`
+      ),
+    ]);
   } catch (err) {
     console.error("Gemini API error:", err);
     await ctx.reply(

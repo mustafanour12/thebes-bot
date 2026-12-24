@@ -244,8 +244,7 @@ export async function downloadDriveFile(fileId, fileName, mimeOrType = "") {
       if (!retryRes.ok) {
         throw new Error(`Retry download failed for ${fileId}: HTTP ${retryRes.status}`);
       }
-      const arr = await retryRes.arrayBuffer();
-      const buf = Buffer.from(arr);
+      const buf = Buffer.from(await retryRes.arrayBuffer());
       if (buf.length > TELEGRAM_MAX_BYTES) {
         return { buffer: null, fileName: finalName, tooLarge: true, directUrl };
       }
@@ -254,8 +253,7 @@ export async function downloadDriveFile(fileId, fileName, mimeOrType = "") {
     throw new Error(`Drive returned HTML instead of file for ${fileId}`);
   }
 
-  const arrayBuffer = await res.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
+  const buffer = Buffer.from(await res.arrayBuffer());
 
   if (buffer.length > TELEGRAM_MAX_BYTES) {
     return { buffer: null, fileName: finalName, tooLarge: true, directUrl };
