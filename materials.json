@@ -4859,16 +4859,41 @@
         ]
       },
       {
-        "name": "ملخص الماده",
+        "name": "ملخص الماده / ماتريل ميد",
         "files": [
           {
-            "id": "14RsSQsupMt7_Ob3MAan3zWncbf3fGnjc",
-            "name": "CRM_AI_Lec2_Bilingual_Study_Guide.pdf",
+            "id": "1Gn8qR4PE4aIV897t2sTBveQyzR9jMJCP",
+            "name": "Lec 1-Introduction-to-E-Business.pdf",
             "type": "File"
           },
           {
-            "id": "1gW3GHh9CL-opaAgqMTr3pF6I0Qy2BDAs",
-            "name": "E-Business_Bilingual_Study_Guide.pdf",
+            "id": "1fIvv03oE1FeDOJJL_n6jKEGrOGfOm77q",
+            "name": "Lec 2 - CRM & AI.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1I_OJQXQFklob6Nqvx0ggeHM9NAp6RFp8",
+            "name": "LEC 4 SCMS.pdf",
+            "type": "File"
+          }
+        ]
+      },
+      {
+        "name": "ملخص الماده",
+        "files": [
+          {
+            "id": "1KxBEj9f0nOiB6UB0kwA76MSoPRhHH6eL",
+            "name": "Chapter 5 — Decision Support Systems and Business Intelligence.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1zOKA3bU7Fu2gZ2joR7ZWWSnR5i3IhBj7",
+            "name": "Chapter 6 — Enterprise Application Integration and Cloud Computing.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1YX66yNXZf0EHYQ0GUTny2tqAONLsbdNz",
+            "name": "Chapter 9 — Artificial Intelligence in Enterprise Information Systems.pdf",
             "type": "File"
           },
           {
@@ -4877,13 +4902,18 @@
             "type": "File"
           },
           {
-            "id": "1sZwUEi56oamGCezBEWgV3H0G2T9cqB-l",
-            "name": "ERP_Lec3_Bilingual_Study_Guide.pdf",
+            "id": "1dKG9P2db0H5VB54_NtMdyrKq5ooilklN",
+            "name": "LEC 2 E- Marketing.pdf",
             "type": "File"
           },
           {
-            "id": "1pLxxNeDy546AItGizwAlBaRqTQYASczJ",
-            "name": "SCM_Bilingual_Study_Guide.pdf",
+            "id": "1bCpFWu1o-nH5er6KRdw7onVJeKg7v0_G",
+            "name": "lec 3 ERP.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1sDQ2GUjJyvx2BDDa-sze1DPopr-p_4CQ",
+            "name": "LEC 4 AUTOMATION & CHATBOT.pdf",
             "type": "File"
           }
         ]
@@ -5395,11 +5425,6 @@
             "id": "1H3BmqIGGP20Y5kCaECAV1JZoikjb51G-",
             "name": "lecture 8 - مختصر.pptx",
             "type": "File"
-          },
-          {
-            "id": "1DhaNXViOKjOzVZPr3QxlmPVCCk1ZrqPP",
-            "name": "lecture-4-copy.ppt",
-            "type": "File"
           }
         ]
       },
@@ -5407,13 +5432,48 @@
         "name": "ملخص الماده",
         "files": [
           {
+            "id": "17B5ituvrztqbO_E0SkM8gWU_rsoHnJgd",
+            "name": "ملخص Operating Systems الشامل.pdf",
+            "type": "File"
+          },
+          {
             "id": "1KWpiVLV9LzjppkyxEDRur9EsZ7qllo9P",
             "name": "Lecture_4_Process_Synchronization.pdf",
             "type": "File"
           },
           {
+            "id": "1vhTXRpcfL2v7WQ6_CLOsyiFA9tHe97x-",
+            "name": "Lecture_6_CPU_Scheduling.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1Mvg030ReRCGDCIxGirZTZGMBb-R5LZ2A",
+            "name": "Lecture_7_Deadlocks.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1LTzcLXR6Yn1Fd7RPlEDlRH_c9yEjEip5",
+            "name": "Lecture_8_Main_Memory.pdf",
+            "type": "File"
+          },
+          {
             "id": "1_vT7W9yTaLUlWrmB5qF_iZ-vv5fuFIk3",
             "name": "Operating_Systems_Bilingual_Study_Notes.pdf",
+            "type": "File"
+          },
+          {
+            "id": "17XMMi0ot4eXdQJXxLrwY93KXVslE9hQ2",
+            "name": "Operating_Systems_Definitions.pdf",
+            "type": "File"
+          },
+          {
+            "id": "10n8cAL0YangoF-xZtz_RK_Fn9tg6WBc4",
+            "name": "OS_All_Codes.pdf",
+            "type": "File"
+          },
+          {
+            "id": "1T1mJ3pFB9qURYyGvqm2Yqjla5YpXCOYo",
+            "name": "OS_Worked_Problems.pdf",
             "type": "File"
           },
           {
@@ -5432,13 +5492,13 @@
             "type": "File"
           },
           {
-            "id": "124e3s_uufkIwkcANUtYUMeeUrUx7kti-",
-            "name": "OS_Exam_Questions.pdf",
+            "id": "1lrw7fH6KXKtCRP_pu1iSk5ejsjCJxT9z",
+            "name": "OS_Exam_Questions_Part2.pdf",
             "type": "File"
           },
           {
-            "id": "1ruuRlypEKgffORCMjLWGuEiTc0Cz8GNc",
-            "name": "os.pdf",
+            "id": "124e3s_uufkIwkcANUtYUMeeUrUx7kti-",
+            "name": "OS_Exam_Questions.pdf",
             "type": "File"
           }
         ]
